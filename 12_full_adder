@@ -1,0 +1,74 @@
+#! /c/Source/iverilog-install/bin/vvp
+:ivl_version "12.0 (devel)" "(s20150603-1539-g2693dd32b)";
+:ivl_delay_selection "TYPICAL";
+:vpi_time_precision + 0;
+:vpi_module "C:\iverilog\lib\ivl\system.vpi";
+:vpi_module "C:\iverilog\lib\ivl\vhdl_sys.vpi";
+:vpi_module "C:\iverilog\lib\ivl\vhdl_textio.vpi";
+:vpi_module "C:\iverilog\lib\ivl\v2005_math.vpi";
+:vpi_module "C:\iverilog\lib\ivl\va_math.vpi";
+S_0000020131bd5a50 .scope module, "test1" "test1" 2 7;
+ .timescale 0 0;
+v0000020131bd3520_0 .var "a", 0 0;
+v0000020131bd4100_0 .var "b", 0 0;
+v0000020131bd41a0_0 .var "cin", 0 0;
+v0000020131bd3a20_0 .net "cout", 0 0, L_0000020131bd49e0;  1 drivers
+v0000020131bd3c00_0 .net "s", 0 0, L_0000020131ba30e0;  1 drivers
+S_0000020131bd5be0 .scope module, "FA" "adder" 2 10, 2 2 0, S_0000020131bd5a50;
+ .timescale 0 0;
+    .port_info 0 /INPUT 1 "a";
+    .port_info 1 /INPUT 1 "b";
+    .port_info 2 /INPUT 1 "cin";
+    .port_info 3 /OUTPUT 1 "s";
+    .port_info 4 /OUTPUT 1 "cout";
+L_0000020131b1b070 .functor XOR 1, v0000020131bd3520_0, v0000020131bd4100_0, C4<0>, C4<0>;
+L_0000020131ba30e0 .functor XOR 1, L_0000020131b1b070, v0000020131bd41a0_0, C4<0>, C4<0>;
+L_0000020131ba3320 .functor AND 1, v0000020131bd3520_0, v0000020131bd4100_0, C4<1>, C4<1>;
+L_0000020131bd4740 .functor AND 1, v0000020131bd3520_0, v0000020131bd41a0_0, C4<1>, C4<1>;
+L_0000020131bd44a0 .functor OR 1, L_0000020131ba3320, L_0000020131bd4740, C4<0>, C4<0>;
+L_0000020131bd4580 .functor AND 1, v0000020131bd4100_0, v0000020131bd41a0_0, C4<1>, C4<1>;
+L_0000020131bd49e0 .functor OR 1, L_0000020131bd44a0, L_0000020131bd4580, C4<0>, C4<0>;
+v0000020131ba3540_0 .net *"_ivl_0", 0 0, L_0000020131b1b070;  1 drivers
+v0000020131b1b200_0 .net *"_ivl_10", 0 0, L_0000020131bd4580;  1 drivers
+v0000020131b1afd0_0 .net *"_ivl_4", 0 0, L_0000020131ba3320;  1 drivers
+v0000020131b1bc80_0 .net *"_ivl_6", 0 0, L_0000020131bd4740;  1 drivers
+v0000020131b1bd20_0 .net *"_ivl_8", 0 0, L_0000020131bd44a0;  1 drivers
+v0000020131bd5d70_0 .net "a", 0 0, v0000020131bd3520_0;  1 drivers
+v0000020131bd5e10_0 .net "b", 0 0, v0000020131bd4100_0;  1 drivers
+v0000020131bd3110_0 .net "cin", 0 0, v0000020131bd41a0_0;  1 drivers
+v0000020131bd31b0_0 .net "cout", 0 0, L_0000020131bd49e0;  alias, 1 drivers
+v0000020131bd3250_0 .net "s", 0 0, L_0000020131ba30e0;  alias, 1 drivers
+    .scope S_0000020131bd5a50;
+T_0 ;
+    %vpi_call 2 13 "$dumpfile", "FA1.vcd" {0 0 0};
+    %vpi_call 2 14 "$dumpvars", 32'sb00000000000000000000000000000000, S_0000020131bd5a50 {0 0 0};
+    %pushi/vec4 1, 0, 1;
+    %store/vec4 v0000020131bd3520_0, 0, 1;
+    %pushi/vec4 1, 0, 1;
+    %store/vec4 v0000020131bd4100_0, 0, 1;
+    %pushi/vec4 0, 0, 1;
+    %store/vec4 v0000020131bd41a0_0, 0, 1;
+    %delay 5, 0;
+    %pushi/vec4 1, 0, 1;
+    %store/vec4 v0000020131bd3520_0, 0, 1;
+    %pushi/vec4 1, 0, 1;
+    %store/vec4 v0000020131bd4100_0, 0, 1;
+    %pushi/vec4 1, 0, 1;
+    %store/vec4 v0000020131bd41a0_0, 0, 1;
+    %delay 5, 0;
+    %pushi/vec4 0, 0, 1;
+    %store/vec4 v0000020131bd3520_0, 0, 1;
+    %pushi/vec4 1, 0, 1;
+    %store/vec4 v0000020131bd4100_0, 0, 1;
+    %pushi/vec4 0, 0, 1;
+    %store/vec4 v0000020131bd41a0_0, 0, 1;
+    %delay 5, 0;
+    %delay 10, 0;
+    %vpi_call 2 24 "$finish" {0 0 0};
+    %end;
+    .thread T_0;
+# The file index is used to find the file name in the following table.
+:file_names 3;
+    "N/A";
+    "<interactive>";
+    "experiment12_full_adder.v";
